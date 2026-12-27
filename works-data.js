@@ -1,7 +1,7 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "my68glm4vn0z",
+  "rev": "my68lyxet1rt",
   "galleries": [
     {
       "id": "uiux",
@@ -578,17 +578,13 @@ window.PUBLISHED_WORKS = {
     }
   ],
   "orbit": [
-    "imssa-media-workspace",
     "medimate-campaign",
     "legacy-in-bloom",
     "exposition-film",
-    "hackx-11-0",
     "portrait-session",
     "pixel-rent",
-    "ceylon",
     "work-my68c2lnm44c",
     "work-my689ac8fuzs",
-    "work-my681upypuxj",
-    "work-my68a1ndxhg8"
+    "work-my681upypuxj"
   ]
 };
