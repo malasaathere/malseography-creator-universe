@@ -91,6 +91,27 @@
         if (e.target.open) box.querySelectorAll('details[open]').forEach(d => { if (d !== e.target) d.open = false; });
     }, true));
 
+    // portrait phones (Maleesa, Dec 27): one drop-down open at a time; once one opens, the chapter's words may use the
+    // whole screen under the top bar, with the opened row brought into view; leaving the chapter closes them again
+    const tall = matchMedia('(max-width: 700px) and (orientation: portrait)');
+    const expand = box => box.classList.toggle('is-expanded', tall.matches && !!box.querySelector('details[open]'));
+    document.querySelectorAll('main .stage:not(#world):not(#contact):not(#projects) .place-copy').forEach(box => box.addEventListener('toggle', e => {
+        if (!tall.matches || !(e.target instanceof HTMLDetailsElement)) return;
+        if (e.target.open) box.querySelectorAll('details[open]').forEach(d => { if (d !== e.target) d.open = false; });
+        expand(box);
+        if (e.target.open) setTimeout(() => {   // after the box has risen: the opened row near the top of the words
+            const r = e.target.getBoundingClientRect(), b = box.getBoundingClientRect();
+            box.scrollTo({ top: box.scrollTop + r.top - b.top - 40, behavior: 'smooth' });
+        }, 560);
+    }, true));
+    const shut = () => { if (!tall.matches) return;
+        document.querySelectorAll('.place-copy.is-expanded').forEach(box => {
+            const st = box.closest('[data-stage]').getBoundingClientRect();
+            if (st.top > innerHeight * 0.5 || st.bottom < innerHeight * 0.5) {
+                box.querySelectorAll('details[open]').forEach(d => d.open = false); box.scrollTop = 0; expand(box); }
+        }); };
+    window.addEventListener('scroll', shut, { passive: true });
+
     // phones: each place shows only its short line; the detail opens in a sheet, so the text never sits on him
     document.querySelectorAll('.place-copy').forEach(el => {
         if (el.closest('#contact') || el.closest('#projects') || el.closest('#sub')) return;
@@ -214,8 +235,6 @@
         view = null;
     }
 
-    // the parts of a work's story, with headings that suit a photograph (the studio shows the same ones)
-    const STORY = [['problem', 'The problem', 'The moment'], ['requirements', 'What it needed', 'The light'], ['approach', 'How I approached it', 'The frame'], ['outcome', 'What came out of it', 'The result']];
     const embed = url => {
         let m;
         if ((m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/))) return `https://www.youtube-nocookie.com/embed/${m[1]}`;
@@ -240,10 +259,12 @@
         const p = it.caseStudy != null ? (D.projects || []).find(x => x.id === it.caseStudy) : null;
         const meta = [it.type, it.year].filter(Boolean).join(' · ');
         const note = g.id === 'video' && !it.video ? `<p class="v-note">The film itself will play here soon.${g.cat.link ? ` Until then, <a class="place-link" href="${esc(g.cat.link)}"${ext(g.cat.link)}>watch it on Drive</a>.` : ''}</p>` : '';
-        // a published work tells only its own story; the case studies in data.js are for works listed there
-        const told = it.story || (!pub && p?.details) || {};
-        const study = STORY.map(([k, h, hPhoto]) => told[k] ? `<section><h3>${g.id === 'photography' ? hPhoto : h}</h3><p>${esc(told[k])}</p></section>` : '').join('');
-        const desc = it.description || (!pub && p ? p.description : '');
+        const study = p && p.details ? `<div class="v-study">
+                <section><h3>The problem</h3><p>${esc(p.details.problem)}</p></section>
+                <section><h3>What it needed</h3><p>${esc(p.details.requirements)}</p></section>
+                <section><h3>How I approached it</h3><p>${esc(p.details.approach)}</p></section>
+                <section><h3>What came out of it</h3><p>${esc(p.details.outcome)}</p></section></div>` : '';
+        const desc = it.description || (p ? p.description : '');
         dlg.querySelector('.g-shell').innerHTML = `
             <header class="g-head">
                 <button type="button" class="g-back">All ${esc(g.title)}</button>
@@ -262,7 +283,7 @@
                         <button type="button" class="v-next" ${i === items.length - 1 ? 'disabled' : ''}>Next</button>
                     </div>
                 </div>
-                ${study ? `<div class="v-study">${study}</div>` : ''}
+                ${study}
             </article>`;
         dlg.querySelector('.g-back').focus();
     }
