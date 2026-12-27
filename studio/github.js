@@ -76,6 +76,11 @@ async function dataAt(sha) {
     return parseData(new TextDecoder().decode(unb64(f.content.replace(/\s/g, ''))));
 }
 export const load = async () => dataAt((await head()).sha);
+// an earlier published version, for telling apart what changed here and what changed on the site
+export async function loadRev(rev) {
+    for (const c of await call(`${R}/commits?path=${DATA_FILE}&sha=${BRANCH}&per_page=50`)) { const d = await dataAt(c.sha).catch(() => null); if (d?.rev === rev) return d; }
+    return null;
+}
 
 const toBase64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
 

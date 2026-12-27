@@ -1,6 +1,7 @@
 // The works studio: arrange, frame and publish the works on the site. Nothing here changes the site until Publish.
-import * as gh from './github.js?v=1';
-import * as crop from './crop.js?v=1';
+import * as gh from './github.js?v=2';
+import * as crop from './crop.js?v=2';
+import { merge } from './merge.js?v=2';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -8,7 +9,8 @@ const COVER = 3 / 2;                                                    // the s
 const RING_MIN = 3, RING_MAX = 12;
 const thumbShape = gid => gid === 'photography' ? 4 / 5 : 4 / 3;        // the shape of the gallery tiles
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+// the parts of a work's story, with headings that suit a photograph (journey-content.js shows the same ones)
+const STORY = [['problem', 'The problem', 'The moment'], ['requirements', 'What it needed', 'The light'], ['approach', 'How I approached it', 'The frame'], ['outcome', 'What came out of it', 'The result']];
 
 let doc = null, published = '', baseRev = '', view = 'orbit', busy = false;
 const blobs = new Map(), urls = new Map(), past = [];
@@ -56,7 +58,7 @@ const inDb = async (mode, fn) => { const s = (await db).transaction('draft', mod
 let saving = Promise.resolve();
 function save() {
     const used = usedPics(doc), clean = same();
-    const draft = { doc: structuredClone(doc), baseRev, blobs: [...blobs].filter(([p]) => used.has(p)) };
+    const draft = { doc: structuredClone(doc), baseRev, base: published, blobs: [...blobs].filter(([p]) => used.has(p)) };
     saving = saving.then(() => inDb('readwrite', s => clean ? s.delete('now') : s.put(draft, 'now')))
         .catch(() => toast('This browser couldn’t save your unfinished changes. Publish before you close this page.'));
 }
@@ -102,16 +104,22 @@ function gate(note = '') {
     });
 }
 function setBase(d) { baseRev = d.rev; published = JSON.stringify(forSite(normal(structuredClone(d)))); }
+// the site's own changes since we started, and the unpublished ones here, in one version
+function join(base, site) { const s = normal(site); doc = normal(merge(normal(base), doc, s)); setBase(s); past.length = 0; }
 async function start() {
+    let news = false;
     const site = await gh.load();
     setBase(site); doc = normal(site); past.length = 0;
     const draft = await inDb('readonly', s => s.get('now')).catch(() => null);
     if (draft) {
         doc = draft.doc; draft.blobs.forEach(([p, b]) => blobs.set(p, b));
-        baseRev = draft.baseRev;                                      // publishing notices if the site moved on since
+        if (draft.baseRev !== baseRev) {                                // the site moved on since: bring its news in
+            const base = draft.base ? JSON.parse(draft.base) : await gh.loadRev(draft.baseRev);
+            if (base) { join(base, await gh.load()); news = true; } else baseRev = draft.baseRev;
+        }
     }
     $('gate').hidden = true; $('gate').innerHTML = ''; $('app').hidden = false; draw();
-    if (draft) toast('Your unpublished changes are back.');
+    if (draft) { save(); toast(news ? 'Your unpublished changes are back, together with the newer texts from the site.' : 'Your unpublished changes are back.'); }
 }
 
 // ---------- the page ----------
@@ -341,6 +349,8 @@ function edit(id, fresh = null) {
             <label>Title<input name="title" value="${esc(w.title)}" maxlength="80" required></label>
             <div class="two"><label>Kind of work<input name="type" value="${esc(w.type)}" maxlength="60" placeholder="Portrait"></label><label>Year<input name="year" value="${esc(w.year)}" maxlength="9" inputmode="numeric"></label></div>
             <label>Description<textarea name="description" rows="3" maxlength="600">${esc(w.description)}</textarea></label>
+            <details class="story"${w.story ? ' open' : ''}><summary>Story below the picture</summary><p>Empty parts don’t show on the site.</p>
+                ${STORY.map(([k, h]) => `<label><span data-story="${k}">${h}</span><textarea name="story-${k}" rows="4" maxlength="900">${esc(w.story?.[k])}</textarea></label>`).join('')}</details>
             <label>Video link<input name="video" type="url" value="${esc(w.video)}" placeholder="YouTube, Vimeo or Drive"></label>
             <label>Project link<input name="url" type="url" value="${esc(w.url)}" placeholder="https://"></label>
             <label>Gallery<select name="gallery">${doc.galleries.map(g => `<option value="${g.id}"${g.id === gid ? ' selected' : ''}>${esc(g.title)}</option>`).join('')}</select></label>
@@ -372,6 +382,7 @@ function edit(id, fresh = null) {
         dlg.querySelector('.none').hidden = !!(w.image || own);
         $('own').textContent = own ? 'Use the main picture here' : side === 'cover' ? 'Use another picture for the cover only' : 'Use another picture for the thumbnail only';
     };
+    const headings = () => STORY.forEach(([k, h, photo]) => { dlg.querySelector(`[data-story=${k}]`).textContent = gid === 'photography' ? photo : h; });
     const refresh = () => { if (img) crop.settle(E(), img.width, img.height, shape(), 1); tools(); paint(); };
     const act = fn => { if (!img) return; fn(E()); V[side].dirty = touched = true; refresh(); };
     const show = async () => {
@@ -416,7 +427,7 @@ function edit(id, fresh = null) {
     $('zoom').addEventListener('input', e => act(x => crop.zoom(x, img, F.w, F.h, crop.MAX_ZOOM ** +e.target.value)));
     $('tilt').addEventListener('input', e => { F.grid = true; act(x => { x.r = Math.round(x.r / 90) * 90 + +e.target.value; if (Math.abs(+e.target.value) === 45) x.r -= Math.sign(+e.target.value) * 0.01; }); });
     $('tilt').addEventListener('change', () => { F.grid = false; paint(); });
-    form.addEventListener('input', e => { if (e.target.name) touched = true; if (e.target.name === 'gallery') { gid = e.target.value; if (V.thumb.file) V.thumb.dirty = true; refresh(); } });
+    form.addEventListener('input', e => { if (e.target.name) touched = true; if (e.target.name === 'gallery') { gid = e.target.value; if (V.thumb.file) V.thumb.dirty = true; headings(); refresh(); } });
     form.addEventListener('click', async e => {
         const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.side) { side = b.dataset.side; return show(); }
@@ -438,6 +449,12 @@ function edit(id, fresh = null) {
         for (const k of ['title', 'type', 'year', 'description', 'video', 'url']) v[k] = v[k].trim();
         if (!v.title) return no('title', 'Give this work a title.');
         for (const k of ['video', 'url']) if (v[k] && v[k] !== (w[k] || '') && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(v[k])) return no(k, 'Paste the full link, starting with https://');
+        const story = Object.fromEntries(STORY.map(([k]) => [k, v['story-' + k].trim()]).filter(([, t]) => t));
+        // a new picture and a new title mean another work: its old words shouldn't stay behind unnoticed
+        const kept = Object.keys(story).length && JSON.stringify(story) === JSON.stringify(w.story);
+        if (!fresh && kept && v.title !== w.title && w.image !== at.w.image && await ask(`This looks like a different work now, but its story still belongs to “${w.title}”.`, 'Clear the old story', 'Keep it')) {
+            STORY.forEach(([k]) => { form.elements['story-' + k].value = ''; delete story[k]; });
+        }
         const ring = !!v.ring, was = !fresh && doc.orbit.includes(id);
         if (ring && !w.image && !V.cover.src) return no('ring', 'A work needs a picture before it can go in orbit.');
         if (ring && !was && doc.orbit.length >= RING_MAX) return no('ring', `The orbit holds up to ${RING_MAX} works. Take one out first.`);
@@ -451,6 +468,7 @@ function edit(id, fresh = null) {
             }
         } catch (x) { err.textContent = x.message; b.disabled = false; b.textContent = 'Done'; return; }
         for (const k of ['title', 'type', 'year', 'description', 'video', 'url']) if (v[k] || k in w) w[k] = v[k];
+        if (Object.keys(story).length) w.story = story; else delete w.story;
         close();
         if (!touched) return;
         change(() => {
@@ -460,7 +478,7 @@ function edit(id, fresh = null) {
             if (!ring && was) doc.orbit = doc.orbit.filter(o => o !== w.id);
         });
     });
-    dlg.showModal();
+    headings(); dlg.showModal();
     const watch = new ResizeObserver(paint); watch.observe(cv.parentElement);
     show();
     if (fresh) form.elements.title.focus(); else cv.focus({ focusVisible: false });
@@ -488,7 +506,7 @@ function toast(text, canUndo) {
 function hideToast() { $('toast').hidden = true; }
 
 // ---------- publish ----------
-async function publish(force = false) {
+async function publish(force = false, again = 0) {
     if (busy) return;
     busy = true; status('Publishing…');
     const out = forSite(doc); out.rev = uid();
@@ -498,6 +516,10 @@ async function publish(force = false) {
     } catch (x) {
         busy = false; draw();
         if (x.conflict) {
+            if (again < 2) try {
+                join(JSON.parse(published), await gh.load()); draw(); save();
+                return publish(false, again + 1);
+            } catch (e) { return toast(`Nothing was published. ${e.message}`); }
             if (await ask('The works were changed from another device since you started here. Publishing now replaces those changes with what you see here.', 'Publish mine', 'Not now')) return publish(true);
             if (await ask('Load the version that is on the site instead? Your unpublished changes here will be lost.', 'Load the site’s version', 'Keep mine')) { await saving; await inDb('readwrite', s => s.delete('now')); await start(); }
             return;
