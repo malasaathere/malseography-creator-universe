@@ -1,13 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>   // a phone that kept an old copy of this page loads the newest one once (the build number is set at deploy)
+        (function () { var B = '2612271948'; if (B.charAt(0) === '_') return;
+            fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+                v = (v || '').trim(); if (v && v !== B && sessionStorage.getItem('mcu-reload') !== v) { sessionStorage.setItem('mcu-reload', v); location.reload(); }
+            }).catch(function () {}); })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MALSEOGRAPHY | Live forest hero (sample)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="hero-lab.css?v=2612271941">
+    <link rel="stylesheet" href="hero-lab.css?v=2612271948">
     <script type="importmap">
     { "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -286,10 +292,10 @@
         <p>Maleesha Rajasooriya · Design · Motion · Code · Sri Lanka</p>
     </footer>
 
-    <script src="data.js?v=2612271941"></script>
+    <script src="data.js?v=2612271948"></script>
     <!-- the works published from the studio; asked for fresh each minute, so a publish shows without waiting for old copies -->
     <script>document.write('<script src="works-data.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
-    <script src="journey-content.js?v=2612271941"></script>
-    <script type="module" src="hero3d.js?v=2612271941"></script>
+    <script src="journey-content.js?v=2612271948"></script>
+    <script type="module" src="hero3d.js?v=2612271948"></script>
 </body>
 </html>
