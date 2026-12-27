@@ -1,7 +1,7 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "texts-1",
+  "rev": "texts-2",
   "galleries": [
     {
       "id": "uiux",
@@ -87,7 +87,7 @@ window.PUBLISHED_WORKS = {
         {
           "id": "pixel-rent",
           "title": "The Creative Team Web UI",
-          "type": "Website design · Development",
+          "type": "Website design · My start-up",
           "year": "2026",
           "image": "assets/works/pixel-rent-picture-my67v6v4y64g.webp",
           "thumb": {
@@ -112,13 +112,13 @@ window.PUBLISHED_WORKS = {
             },
             "ar": 1.5
           },
-          "description": "The website of The Creative Team, my own digital media business. It brings photography, film, design, motion, web, events, marketing and branding together under one idea: ideas move further.",
+          "description": "The website I designed for The Creative Team, my own start-up. We are a digital media company focused on photography, videography, graphic design, social media marketing and web design.",
           "url": "https://malasaathere.github.io/the-creative-team-web/",
           "story": {
-            "problem": "The Creative Team offers nine services. Listed one by one, they can look like nine separate businesses, so the site had to make them feel like one studio.",
-            "requirements": "A clear first message, simple routes to the work, services and packages, and an easy way for a client to start a project or book a session.",
-            "approach": "I built it around white space, bold type and a single blue dot taken from the logo. Service cards circle the opening portrait, and soft scrolling and small movements guide the eye. It is made with Next.js, TypeScript, Tailwind CSS and GSAP.",
-            "outcome": "A responsive website, now online, with pages for work, services, packages, a shop preview and enquiries. It becomes a simple, still layout for visitors who prefer less motion. I am still adding real projects to it."
+            "problem": "My start-up works across photography, videography, graphic design, social media marketing and web design. It needed a home online where a new client could see all of that and still understand, within seconds, that it is one team.",
+            "requirements": "A clear first message, an easy way to explore our services, work and packages, and a simple path to start a project or book a session. As a digital media company, our own website also had to show the standard we offer clients.",
+            "approach": "I opened with one line, \"Ideas move further\", and let the services circle a single portrait as moving picture cards. White space, bold type and one blue dot from our logo hold everything together. I built it with Next.js, TypeScript, Tailwind CSS and GSAP.",
+            "outcome": "A responsive website, now online, that introduces the start-up and brings its services, work, packages and enquiries into one place. It keeps growing with the company as I add our real projects."
           }
         },
         {
@@ -201,7 +201,7 @@ window.PUBLISHED_WORKS = {
             },
             "ar": 1.5
           },
-          "description": "A flyer for The Creative Team's website service, built on one question: your website is your shop, but is anyone home?",
+          "description": "A flyer for the web design service of The Creative Team, my digital media start-up. It is built on one question: your website is your shop, but is anyone home?",
           "story": {
             "problem": "Many small businesses have a website that nobody looks after. I wanted to say that in a way an owner would feel at once.",
             "requirements": "One idea that reads in a few seconds, and a clear link to what The Creative Team does.",
@@ -275,7 +275,7 @@ window.PUBLISHED_WORKS = {
             },
             "ar": 1.5
           },
-          "description": "A flyer for The Creative Team about clear websites: when people can't find the next step, they leave.",
+          "description": "A flyer for the web design service of The Creative Team, my digital media start-up. Its message is simple: when people can't find the next step, they leave.",
           "story": {
             "problem": "Confusing navigation costs a business customers, but it is a hard thing to show to someone who isn't a designer.",
             "requirements": "A simple picture of a complicated problem, in the same voice as the other website flyer.",
