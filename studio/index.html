@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <!-- this page holds a key while someone is signed in, so it runs only its own scripts and talks only to GitHub -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' blob: https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+    <title>Works studio | MALSEOGRAPHY</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="stylesheet" href="studio.css?v=1">
+</head>
+<body>
+    <main id="gate" class="gate" hidden></main>
+    <div id="app" hidden>
+        <header class="bar">
+            <a class="brand" href="../" target="_blank" rel="noopener"><img src="../assets/images/logo.png" alt="" width="28" height="28"><span>Works studio</span></a>
+            <nav class="tabs" id="tabs" aria-label="Where the works are shown"></nav>
+            <div class="acts">
+                <span class="state" id="state" role="status"></span>
+                <button type="button" class="btn quiet" id="undo" disabled>Undo</button>
+                <button type="button" class="btn main" id="publish" disabled>Publish</button>
+            </div>
+        </header>
+        <main class="page">
+            <div class="intro" id="intro"></div>
+            <ul class="grid" id="grid"></ul>
+            <div class="under" id="under"></div>
+        </main>
+    </div>
+    <dialog id="editor" class="editor" aria-labelledby="ed-title"></dialog>
+    <dialog id="ask" class="ask"></dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <script type="module" src="studio.js?v=1"></script>
+</body>
+</html>
