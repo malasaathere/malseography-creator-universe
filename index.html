@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALSEOGRAPHY | Live forest hero (sample)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="hero-lab.css">
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+    </script>
+</head>
+<body>
+    <!-- the way in: a dark lake at dusk, painted in layers with real depth (reeds near, him, the light, the hills far off);
+         a doorway of light rises out of the water as the journey loads, and at the end we go through it -->
+    <div class="preload" id="preload" role="progressbar" aria-label="Loading the journey" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <canvas class="pl-dust" id="pl-dust" aria-hidden="true"></canvas>
+        <div class="pl-foot" aria-hidden="true"><span id="pl-pct">0%</span><p class="pl-note">The journey is starting</p></div>
+    </div>
+    <script>
+    (() => {
+        const el = document.getElementById('preload'), pct = document.getElementById('pl-pct');
+        const cv = document.getElementById('pl-dust'), cx = cv.getContext('2d');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let target = 0.04, shown = 0, done = false, t0 = performance.now(), W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1);
+        const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; };
+        size(); addEventListener('resize', size);
+        window.__plSet = v => { target = Math.max(target, Math.min(0.97, v)); };
+        window.__plDone = () => { target = 1; done = true; };
+        // the painting, in layers, all in one 2560 x 1440 frame; d is how near each layer is
+        const IW = 2560, IH = 1440, WL = 1012;   // WL: where the water meets the light
+        const img = src => { const i = new Image(); i.decoding = 'async'; i.src = 'assets/preload/' + src; return i; };
+        const L = { world: { i: img('world.webp'), x: 0, y: 0, d: 0 }, light: { i: img('light.webp'), x: 895, y: -23, d: 0.12 },
+                    him: { i: img('him.webp'), x: 832, y: 617, d: 0.4 }, reedL: { i: img('reedL.webp'), x: 0, y: 780, d: 1.1 }, reedR: { i: img('reedR.webp'), x: 1960, y: 820, d: 1.1 } };
+        const ok = o => o.i.complete && o.i.naturalWidth > 0;
+        // a soft light: a gaussian sprite, so nothing has an edge
+        const SP = document.createElement('canvas'); SP.width = SP.height = 64;
+        { const g = SP.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          for (let i = 0; i <= 10; i++) { const r = i / 10; gr.addColorStop(r, 'rgba(255,255,255,' + (Math.exp(-r * r * 4.5) * (1 - r)).toFixed(3) + ')'); }
+          g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+        const tint = {};
+        const sprite = col => tint[col] || (tint[col] = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+            g.drawImage(SP, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgb(' + col + ')'; g.fillRect(0, 0, 64, 64); return c; })());
+        // him before the light comes: the same figure, dimmed into the dusk
+        let HIMD = null;
+        const dim = () => { const i = L.him.i, c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d');
+            g.drawImage(i, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(6, 22, 20, 0.78)'; g.fillRect(0, 0, c.width, c.height); HIMD = c; };
+        // the doorway's light, revealed from the water outwards (drawn into its own canvas each frame)
+        const LC = document.createElement('canvas'), lg = LC.getContext('2d');
+        // soft glints lifting through the light, and a few gold motes drifting over the lake
+        const rnd = Math.random, small = innerWidth < 700, COL = ['236, 250, 244', '200, 238, 226', '255, 236, 196', '255, 170, 200', '170, 200, 255'];
+        const G = []; for (let i = 0; i < (reduce ? 0 : small ? 160 : 320); i++) { const u = (rnd() + rnd() + rnd()) / 3;
+            G.push({ x: 1090 + u * 380, y: rnd() * WL, v: 14 + rnd() * 60, s: 1.2 + rnd() * rnd() * 4, c: rnd() < 0.6 ? 0 : (rnd() * 5) | 0, o: rnd() * 6.28, th: rnd() * 0.9 }); }
+        const M = []; for (let i = 0; i < (reduce ? 0 : 40); i++) M.push({ x: rnd() * IW, y: 300 + rnd() * 900, s: 2 + rnd() * 5, o: rnd() * 6.28, v: 4 + rnd() * 10 });
+        let px = 0, py = 0, mx = 0, my = 0;
+        addEventListener('pointermove', e => { mx = e.clientX / W - 0.5; my = e.clientY / H - 0.5; }, { passive: true });
+        let phase = 'load', bt = 0, last = t0, fadeIn = 0;
+        const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, cl = k => Math.max(0, Math.min(1, k));
+        function frame(now) {
+            const dt = Math.min(0.05, (now - last) / 1000); last = now;
+            if (!done) target = Math.min(0.9, target + dt * 0.012);
+            shown += (target - shown) * Math.min(1, dt * (done ? 5 : 2.4));
+            const sh = window.__plP != null ? window.__plP : shown;   // __plP: hold the filling at one point, for checking it
+            const p = Math.round(sh * 100); pct.textContent = p + '%'; el.setAttribute('aria-valuenow', p);
+            if (phase === 'load' && done && shown > 0.995 && now - t0 > 1800) {
+                if (reduce) return leave();
+                phase = 'enter'; bt = 0; el.classList.add('is-bursting');
+            }
+            if (phase === 'enter') bt = window.__plT != null ? window.__plT : bt + dt;   // __plT: hold the walk-through at one moment
+            const tw = now / 1000, fill = cl(sh * 1.05);
+            const walk = phase === 'enter' ? Math.pow(ease(cl(bt / 2.3)), 1.7) : 0;
+            // the frame: the painting covers the screen, kept centred between him and the light on narrow screens
+            const s = Math.max(W / IW, H / IH), fx = W / H < 0.8 ? 0.4 : W / H < 1.2 ? 0.45 : 0.5;   // a phone gives him a little room at the left
+            const ox = Math.min(0, Math.max(W - IW * s, W / 2 - fx * IW * s)), oy = Math.min(0, Math.max(H - IH * s, H / 2 - 0.5 * IH * s));
+            // the camera: breathing very slightly, leaning with the pointer, and at the end flying into the light
+            px += (mx - px) * Math.min(1, dt * 2); py += (my - py) * Math.min(1, dt * 2);
+            const fX = ox + 1290 * s, fY = oy + 700 * s, breathe = reduce ? 0 : Math.sin(tw * 0.35) * 0.006;
+            const Z = 1.02 + breathe + walk * 15;
+            cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+            cx.fillStyle = '#04110f'; cx.fillRect(0, 0, W, H);
+            const ready = ok(L.world);
+            if (ready) fadeIn = Math.min(1, fadeIn + dt * 1.2);
+            const put = (o, alpha, src, comp) => {   // a layer, zoomed by its nearness and shifted by its parallax
+                const z = 1 + (Z - 1) * (1 + o.d * 0.9), sx = -(px * 14 + Math.sin(tw * 0.21) * 4) * o.d, sy = -(py * 8) * o.d;
+                cx.setTransform(dpr * z * s, 0, 0, dpr * z * s, dpr * (fX + (ox - fX) * z + sx), dpr * (fY + (oy - fY) * z + sy));
+                cx.globalAlpha = alpha * fadeIn; cx.globalCompositeOperation = comp || 'source-over';
+                cx.drawImage(src || o.i, o.x, o.y);
+            };
+            if (ready) {
+                put(L.world, 1);
+                // the light rises out of the water: revealed upwards and in its reflection downwards from the waterline
+                if (ok(L.light) && fill > 0.01) {
+                    const li = L.light.i; if (LC.width !== li.naturalWidth) { LC.width = li.naturalWidth; LC.height = li.naturalHeight; }
+                    lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, LC.width, LC.height); lg.drawImage(li, 0, 0);
+                    const wl = WL - L.light.y, up = wl * Math.min(1, fill * 1.12), dn = (LC.height - wl) * Math.min(1, fill * 1.3);
+                    const gr = lg.createLinearGradient(0, wl - up - 160, 0, wl + dn + 120);
+                    const t = v => cl((v - (wl - up - 160)) / (up + dn + 280));
+                    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(t(wl - up + 40), 'rgba(0,0,0,1)'); gr.addColorStop(t(wl + dn - 60), 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+                    lg.globalCompositeOperation = 'destination-in'; lg.fillStyle = gr; lg.fillRect(0, 0, LC.width, LC.height);
+                    put(L.light, (0.35 + 0.65 * fill) * (0.94 + 0.06 * Math.sin(tw * 1.7)), LC);
+                    // a soft glow where it stands on the water, swelling with it
+                    const o = L.light, z = 1 + (Z - 1) * (1 + o.d * 0.9);
+                    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.globalCompositeOperation = 'lighter';
+                    const gx = fX + (ox + 1290 * s - fX) * z, gy = fY + (oy + WL * s - fY) * z, gs = (180 + fill * 260) * s * z;
+                    cx.globalAlpha = fill * 0.28 * fadeIn; cx.drawImage(sprite('210, 240, 225'), gx - gs * 2, gy - gs * 0.6, gs * 4, gs * 1.2);
+                }
+                // glints lifting through the light
+                cx.globalCompositeOperation = 'lighter';
+                for (const q of G) { const a = cl((fill - q.th) / 0.15); if (a <= 0) continue;
+                    q.y -= q.v * dt; if (q.y < WL - (WL) * Math.min(1, fill * 1.12)) q.y = WL - rnd() * 40;
+                    const o = L.light, z = 1 + (Z - 1) * (1 + o.d * 0.9), sxp = -(px * 14 + Math.sin(tw * 0.21) * 4) * o.d;
+                    const gx = fX + (ox + q.x * s - fX) * z + sxp, gy = fY + (oy + q.y * s - fY) * z, r = q.s * Math.max(0.6, s * 1.4) * Math.min(z, 6);
+                    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.globalAlpha = a * (0.45 + 0.45 * Math.sin(tw * 3 + q.o)) * fadeIn;
+                    cx.drawImage(sprite(COL[q.c]), gx - r, gy - r, r * 2, r * 2); }
+                for (const m of M) { m.x += m.v * dt; if (m.x > IW) m.x = 0;
+                    const gx = ox + m.x * s, gy = oy + (m.y + Math.sin(tw * 0.5 + m.o) * 20) * s, r = m.s * s * 1.6 * (1 + walk * 6);
+                    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.globalAlpha = (0.1 + 0.15 * Math.sin(tw * 1.3 + m.o)) * (0.4 + fill * 0.6) * fadeIn * (1 - walk);
+                    cx.drawImage(sprite('242, 212, 154'), gx - r, gy - r, r * 2, r * 2); }
+                cx.globalCompositeOperation = 'source-over';
+                // him, standing in the shallows: dim at first, lit by the doorway as it fills; a soft reflection and slow ripples at his feet
+                if (ok(L.him)) { if (!HIMD) dim();
+                    const fade = 1 - cl(walk * 2.2), o = L.him, z = 1 + (Z - 1) * (1 + o.d * 0.9), sxp = -(px * 14 + Math.sin(tw * 0.21) * 4) * o.d;
+                    const fx0 = fX + (ox + 928 * s - fX) * z + sxp, fy0 = fY + (oy + 1010 * s - fY) * z;
+                    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.strokeStyle = 'rgba(220, 240, 230, 1)'; cx.lineWidth = Math.max(0.6, s * 1.4 * z);
+                    for (let k = 0; k < 3; k++) { const ph = ((tw * 0.25 + k / 3) % 1), rr = (30 + ph * 150) * s * z;
+                        cx.globalAlpha = (1 - ph) * 0.14 * (0.3 + fill * 0.7) * fade * fadeIn; cx.beginPath(); cx.ellipse(fx0, fy0, rr, rr * 0.16, 0, 0, 6.283); cx.stroke(); }
+                    put(o, fade, HIMD);
+                    put(o, fade * Math.pow(fill, 1.3));
+                    // his reflection: the figure mirrored on the water, faint and soft
+                    const zz = z, tx = dpr * (fX + (ox - fX) * zz + sxp), ty = dpr * (fY + (oy - fY) * zz);
+                    cx.setTransform(dpr * zz * s, 0, 0, -dpr * zz * s * 0.8, tx, ty + dpr * zz * s * (1010 + 1010 * 0.8));
+                    cx.globalAlpha = 0.12 * fade * fadeIn; cx.drawImage(HIMD, o.x, o.y);
+                    cx.globalAlpha = 0.08 * fade * fill * fadeIn; cx.drawImage(o.i, o.x, o.y);
+                }
+                // the reeds and flowers, nearest of all
+                if (ok(L.reedL)) put(L.reedL, 1 - cl(walk * 4));
+                if (ok(L.reedR)) put(L.reedR, 1 - cl(walk * 4));
+            }
+            // inside the doorway: its light fills everything, then thins to the forest
+            if (walk > 0) { cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.globalCompositeOperation = 'lighter';
+                cx.globalAlpha = cl((walk - 0.3) / 0.5) * 0.9; cx.drawImage(sprite('200, 238, 226'), -W * 0.4, -H * 0.4, W * 1.8, H * 1.8);
+                cx.globalCompositeOperation = 'source-over'; }
+            cx.globalAlpha = 1;
+            if (phase === 'enter') {
+                el.style.opacity = (1 - cl((bt - 1.8) / 0.9)).toFixed(3);
+                if (bt > 1.6 && !document.documentElement.classList.contains('preloaded')) document.documentElement.classList.add('preloaded');
+                if (bt > 2.75 && window.__plT == null) return leave();
+            }
+            requestAnimationFrame(frame);
+        }
+        function leave() {
+            document.documentElement.classList.add('preloaded');
+            el.remove(); delete window.__plSet;
+            window.dispatchEvent(new Event('preloaded'));
+        }
+        requestAnimationFrame(frame);
+        setTimeout(() => window.__plDone(), 20000);
+        setTimeout(() => document.getElementById('preload') && leave(), 30000);
+        const nw = () => document.documentElement.classList.contains('no-webgl') && window.__plDone();
+        new MutationObserver(nw).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        // the opening words resolve out of scrambled letters as the world opens
+        const GL = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/';
+        function scramble(root, delay) {
+            const nodes = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            while (w.nextNode()) if (w.currentNode.nodeValue.trim()) nodes.push({ n: w.currentNode, txt: w.currentNode.nodeValue });
+            const total = nodes.reduce((a, b) => a + b.txt.length, 0), dur = Math.min(1100, 380 + total * 22), st = performance.now() + delay;
+            root.setAttribute('aria-label', root.textContent.trim());
+            const tick = now => {
+                const k = Math.max(0, (now - st) / dur); let seen = 0;
+                for (const o of nodes) { let out = '';
+                    for (let i = 0; i < o.txt.length; i++, seen++) { const ch = o.txt[i];
+                        out += ch === ' ' || k >= 1 || seen / total < k * 1.15 - 0.15 ? ch : (seen / total < k * 1.15 + 0.1 ? GL[(Math.random() * GL.length) | 0] : '\u00a0'); }
+                    o.n.nodeValue = out; }
+                if (k < 1) requestAnimationFrame(tick); else { nodes.forEach(o => (o.n.nodeValue = o.txt)); root.removeAttribute('aria-label'); }
+            };
+            requestAnimationFrame(tick);
+        }
+        if (!reduce) {
+            const go = () => { const f = document.getElementById('forest'); if (!f) return;
+                [['.lab-name', 0], ['.lab-title', 120], ['.lab-role', 380]].forEach(([q, d]) => { const n = f.querySelector(q); if (n) scramble(n, d); }); };
+            const mo = new MutationObserver(() => { if (document.documentElement.classList.contains('preloaded')) { mo.disconnect(); go(); } });
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        }
+    })();
+    </script>
+    <a class="skip" href="#world">Skip to the world</a>
+    <header class="lab-nav">
+        <a class="lab-brand" href="#forest" aria-label="Malseography, back to the start">
+            <img src="assets/images/logo.png" alt="" width="28" height="28">
+            <span>Malseography</span>
+        </a>
+        <nav class="lab-links" id="lab-links" aria-label="Sections">
+            <a href="#story">Story</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#interests">Interests</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Work</a>
+            <a href="#recent">Recent</a>
+            <a class="lab-only-menu" href="#contact">Contact</a>
+        </nav>
+        <a class="lab-contact" href="#contact">Contact</a>
+        <button class="lab-menu" type="button" aria-expanded="false" aria-controls="lab-links">Menu</button>
+    </header>
+
+    <nav class="rail" aria-label="Places on the journey">
+        <button class="rail-step" type="button" data-dir="-1" aria-label="Previous place"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ol>
+            <li><a href="#forest"><span>The forest</span></a></li>
+            <li><a href="#world"><span>The world</span></a></li>
+            <li><a href="#story"><span>Story</span></a></li>
+            <li><a href="#expertise"><span>Expertise</span></a></li>
+            <li><a href="#interests"><span>Interests</span></a></li>
+            <li><a href="#experience"><span>Experience</span></a></li>
+            <li><a href="#projects"><span>Projects</span></a></li>
+            <li><a href="#recent"><span>Recent work</span></a></li>
+            <li><a href="#contact"><span>Contact</span></a></li>
+        </ol>
+        <button class="rail-step" type="button" data-dir="1" aria-label="Next place"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </nav>
+
+    <div class="world" id="world-canvas" aria-hidden="true">
+        <div id="world-gl"></div>
+        <img class="world-still" id="world-still" src="assets/images/scene-hero.webp" alt="">
+        <div class="flash" id="flash"></div>
+    </div>
+
+    <main>
+        <section class="stage stage-forest" id="forest" data-stage>
+            <div class="stage-copy">
+                <div class="lab-copy">
+                    <p class="lab-name">Maleesha Rajasooriya</p>
+                    <h1 class="lab-title">Obsessed with the <em>process.</em></h1>
+                </div>
+                <p class="lab-role">Design, motion and visual storytelling,<br>backed by secure, well-built software.</p>
+                <div class="lab-scroll" aria-hidden="true"><span>Scroll to enter</span><i></i></div>
+            </div>
+        </section>
+
+        <section class="stage stage-place" id="world" data-stage data-side="center" aria-labelledby="world-title">
+            <div class="stage-copy">
+                <div class="place-copy">
+                    <p class="place-kicker">Step into my universe</p>
+                    <h2 class="place-title" id="world-title">Where ideas <em>take flight.</em></h2>
+                    <p class="place-text">I design, edit, photograph and build. Scroll on, and I'll show you around. <em>Destined for the progress.</em></p>
+                    <details class="place-more">
+                        <summary>More about this world</summary>
+                        <p>Every place on this journey is a chapter of my work: the stories behind it, the skills it took, and the projects that came out of it. Keep scrolling to walk through them.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section class="stage stage-place" id="story" data-stage data-side="right" aria-labelledby="story-title">
+            <div class="stage-copy"><div class="place-copy" data-fill="story"></div></div>
+        </section>
+        <section class="stage stage-place" id="expertise" data-stage aria-labelledby="expertise-title">
+            <div class="stage-copy"><div class="place-copy" data-fill="expertise"></div></div>
+        </section>
+        <section class="stage stage-place" id="interests" data-stage aria-labelledby="interests-title">
+            <div class="stage-copy"><div class="place-copy" data-fill="interests"></div></div>
+        </section>
+        <section class="stage stage-place" id="experience" data-stage data-side="right" aria-labelledby="experience-title">
+            <div class="stage-copy"><div class="place-copy" data-fill="experience"></div></div>
+        </section>
+        <section class="stage stage-place" id="projects" data-stage aria-labelledby="projects-title">
+            <div class="stage-copy"><div class="place-copy" data-fill="projects"></div></div>
+        </section>
+        <section class="stage stage-place" id="recent" data-stage aria-labelledby="recent-title">
+            <div class="stage-copy"><div class="place-copy" data-fill="recent"></div></div>
+        </section>
+        <section class="stage stage-place stage-last" id="contact" data-stage aria-labelledby="contact-title">
+            <div class="stage-copy"><div class="place-copy" data-fill="contact"></div></div>
+        </section>
+    </main>
+
+    <!-- a category's own scene, inside chapter five: reached from its door, left by "Back to all works" -->
+    <section class="sub" id="sub" data-side="left" hidden aria-labelledby="sub-title">
+        <div class="stage-copy"><div class="place-copy" data-sub></div></div>
+    </section>
+
+    <footer class="lab-after">
+        <p>Maleesha Rajasooriya · Design · Motion · Code · Sri Lanka</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="journey-content.js"></script>
+    <script type="module" src="hero3d.js"></script>
+</body>
+</html>
