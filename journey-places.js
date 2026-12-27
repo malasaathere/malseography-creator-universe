@@ -3,10 +3,10 @@
 // rest position, and opens up with parallax as the camera moves), the character stands on his own layer
 // with a rim of light from the scene, and live mist, glints and a butterfly sit between the layers.
 // figure.glb (optional, later): pass `model` with a loaded scene to replace the painted cut-out.
-import { softTex } from './softglow.js';
+import { softTex } from './softglow.js?v=2612271727';
 import * as THREE from 'three';
-import { createOrbit } from './works-orbit.js';
-import { sceneExtras } from './scene-extras.js';
+import { createOrbit } from './works-orbit.js?v=2612271727';
+import { sceneExtras } from './scene-extras.js?v=2612271727';
 
 export const BASE_D = 11;          // camera distance at the rest pose
 const BASE_FOV = 42;
