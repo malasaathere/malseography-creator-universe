@@ -1,7 +1,7 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "texts-2",
+  "rev": "links-1",
   "galleries": [
     {
       "id": "uiux",
@@ -245,7 +245,8 @@ window.PUBLISHED_WORKS = {
             "requirements": "One look that works across flyers, social media posts, a 3D mascot and teaser videos.",
             "approach": "The 2026 look goes underwater. Light falls through deep blue water onto the orange and gold X, so the logo is the brightest thing in the scene. The same world carries on into the other event pieces.",
             "outcome": "A connected set of event visuals, from the key artwork to the flyers and teaser scripts, that also shaped the event T-shirt."
-          }
+          },
+          "url": "https://drive.google.com/file/d/1WBUv58-DPHVjlnxL4y9KFqWkkQWx-jdO/view?usp=sharing"
         },
         {
           "id": "work-my680z095w4r",
@@ -405,7 +406,8 @@ window.PUBLISHED_WORKS = {
             "problem": "A pause on stage, with a small smile and the microphone held close.",
             "requirements": "Strong amber light from behind draws a bright line around the hair and shoulders.",
             "approach": "I framed it through a dark, blurred foreground, which keeps the eye on the face."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/18S2d30-UFJEDpoOLqnM4zxRf1hksRh7Y?usp=sharing"
         },
         {
           "id": "ceylon",
@@ -511,7 +513,8 @@ window.PUBLISHED_WORKS = {
             "problem": "A bright smile in the middle of a song, with the band playing on both sides.",
             "requirements": "Yellow-green beams open like a fan across the stage, against a patterned screen of red and green.",
             "approach": "I placed the singer at the centre, where the beams meet, and kept the musicians in the frame to show the whole performance."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/18S2d30-UFJEDpoOLqnM4zxRf1hksRh7Y?usp=sharing"
         },
         {
           "id": "work-my688eh3nkm3",
@@ -652,7 +655,8 @@ window.PUBLISHED_WORKS = {
             "requirements": "A soft light from behind picks out the hair, the shirt and the edge of the guitar.",
             "approach": "I kept the photograph almost to a single bronze tone.",
             "outcome": "In the edit, flowing lines move around the player like sound you can see."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/1SVijPz6oNbpBrAJWicx4iib-QyiKcLeK?usp=sharing"
         },
         {
           "id": "work-my68f985yp6l",
