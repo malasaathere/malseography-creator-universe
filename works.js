@@ -1,13 +1,13 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "texts-4",
+  "rev": "my7mhesw99vr",
   "studio": 2,
   "galleries": [
     {
       "id": "uiux",
       "title": "UI/UX Design",
-      "slots": 3,
+      "slots": 6,
       "items": [
         {
           "id": "imssa-media-workspace",
@@ -357,7 +357,7 @@ window.PUBLISHED_WORKS = {
     {
       "id": "video",
       "title": "Video Editing",
-      "slots": 5,
+      "slots": 6,
       "items": [
         {
           "id": "work-my7ivyojmpyi",
@@ -437,7 +437,7 @@ window.PUBLISHED_WORKS = {
         {
           "id": "exposition-film",
           "title": "Exposition Highlight Video",
-          "type": "Event film · Highlights",
+          "type": "After Movie",
           "year": "2026",
           "image": "assets/images/video-exposition-film.webp",
           "video": "",
@@ -522,6 +522,37 @@ window.PUBLISHED_WORKS = {
           },
           "video": "https://drive.google.com/file/d/1DDDioy1sABBD6W-k5zvXkdr5u7pqWStQ/view",
           "url": ""
+        },
+        {
+          "id": "work-my7mbmppsh22",
+          "title": "A revealing video for Illution IV",
+          "type": "",
+          "year": "2026",
+          "image": "assets/works/work-my7mbmppsh22-picture-my7mbmtjrkde.webp",
+          "thumb": {
+            "file": "assets/works/work-my7mbmppsh22-thumb-my7mefnbbtm2.webp",
+            "edit": {
+              "cx": 0.4966748315382626,
+              "cy": 0.5297838383774799,
+              "z": 3.49260581517537,
+              "r": 0,
+              "f": false
+            },
+            "ar": 1.3333333333333333
+          },
+          "cover": {
+            "file": "assets/works/work-my7mbmppsh22-cover-my7mefo0y0q5.webp",
+            "edit": {
+              "cx": 0.5,
+              "cy": 0.5,
+              "z": 1,
+              "r": 0,
+              "f": false
+            },
+            "ar": 1.5
+          },
+          "description": "Tthis video i created for thurstan collage colombo old boys association for their concert call illusion",
+          "video": "https://drive.google.com/file/d/18LF0YOwrpeQNZM-Ylg1cx26Rpc_U46zr/view"
         }
       ]
     },
@@ -857,6 +888,7 @@ window.PUBLISHED_WORKS = {
     "work-my68c2lnm44c",
     "work-my689ac8fuzs",
     "work-my681upypuxj",
-    "work-my7im05kzmng"
+    "work-my7im05kzmng",
+    "work-my7mbmppsh22"
   ]
 };
