@@ -1,12 +1,12 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "my7kfuym9y0d",
+  "rev": "my7l0efgw4kv",
   "galleries": [
     {
       "id": "uiux",
       "title": "UI/UX Design",
-      "slots": 6,
+      "slots": 3,
       "items": [
         {
           "id": "imssa-media-workspace",
@@ -105,14 +105,6 @@ window.PUBLISHED_WORKS = {
           },
           "description": "A website I was created for my personal business which is focussing on digital media call The Creative Team.",
           "url": "https://malasaathere.github.io/the-creative-team-web/"
-        },
-        {
-          "id": "ceylink",
-          "title": "CeyLink",
-          "type": "User flows · Interactive prototype",
-          "year": "2025",
-          "image": "",
-          "description": "Designed the CeyLink user experience for IdeaSprint 2025, from user flows to an interactive prototype."
         }
       ]
     },
