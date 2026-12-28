@@ -1,7 +1,9 @@
 // Who may publish: GitHub decides. The studio can only write with a key made by the owner of the repository.
 // The key is kept on this device, locked with the owner's password; it is only ever sent to api.github.com.
 export const OWNER = 'malasaathere', REPO = 'malseography-creator-universe', BRANCH = 'main';
-export const DATA_FILE = 'works-data.js', PIC_DIR = 'assets/works/';
+export const DATA_FILE = 'works.js', PIC_DIR = 'assets/works/';
+const FIRST_FILE = 'works-data.js';   // its name until Dec 28, 2026; earlier versions are still found under it
+const STUDIO = 2;                     // raise it here and in works.js when older open studio pages must not publish any more
 const API = 'https://api.github.com', R = `/repos/${OWNER}/${REPO}`, STORE = 'works-studio-key', ROUNDS = 600000;
 let key = null;
 
@@ -65,29 +67,37 @@ async function checkOwner() {
 // ---------- reading and publishing ----------
 export const parseData = text => JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
 export const writeData = doc => '/* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */\n' +
-    'window.PUBLISHED_WORKS = ' + JSON.stringify(doc, null, 2).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ';\n';
+    'window.PUBLISHED_WORKS = ' + JSON.stringify({ ...doc, studio: STUDIO }, null, 2).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ';\n';
 
 async function head() {
     const sha = (await call(`${R}/git/ref/heads/${BRANCH}`)).object.sha;
     return { sha, tree: (await call(`${R}/git/commits/${sha}`)).tree.sha };
 }
-async function dataAt(sha) {
-    const f = await call(`${R}/contents/${DATA_FILE}?ref=${sha}`);
+async function dataAt(sha, file = DATA_FILE) {
+    const f = await call(`${R}/contents/${file}?ref=${sha}`);
     return parseData(new TextDecoder().decode(unb64(f.content.replace(/\s/g, ''))));
 }
 export const load = async () => dataAt((await head()).sha);
 // an earlier published version, for telling apart what changed here and what changed on the site
 export async function loadRev(rev) {
-    for (const c of await call(`${R}/commits?path=${DATA_FILE}&sha=${BRANCH}&per_page=50`)) { const d = await dataAt(c.sha).catch(() => null); if (d?.rev === rev) return d; }
+    for (const file of [DATA_FILE, FIRST_FILE])
+        for (const c of await call(`${R}/commits?path=${file}&sha=${BRANCH}&per_page=50`)) { const d = await dataAt(c.sha, file).catch(() => null); if (d?.rev === rev) return d; }
     return null;
 }
 
 const toBase64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
 
+// may this page publish on top of what is there now?
+async function check(sha, baseRev, force) {
+    const now = await dataAt(sha);
+    if ((now.studio || 0) > STUDIO) throw new Error('The studio has been updated since you opened this page. Refresh it, then publish; your changes are kept.');
+    if (!force && now.rev !== baseRev) throw Object.assign(new Error('conflict'), { conflict: true });
+}
+
 // everything goes up as one commit: the site gets all of it or none of it, and only the works file and assets/works/ change
 export async function publish({ doc, blobs, used, baseRev, force, onStep }) {
     let at = await head();
-    if (!force && (await dataAt(at.sha)).rev !== baseRev) throw Object.assign(new Error('conflict'), { conflict: true });
+    await check(at.sha, baseRev, force);
     const tree = [], pics = [...used].filter(p => p.startsWith(PIC_DIR));
     const there = new Set((await call(`${R}/git/trees/${at.tree}?recursive=1`)).tree.filter(t => t.type === 'blob' && t.path.startsWith(PIC_DIR)).map(t => t.path));
     const fresh = pics.filter(p => !there.has(p));
@@ -105,7 +115,6 @@ export async function publish({ doc, blobs, used, baseRev, force, onStep }) {
         const t = await call(R + '/git/trees', { method: 'POST', body: { base_tree: at.tree, tree } });
         const c = await call(R + '/git/commits', { method: 'POST', body: { message: 'Update works from the studio', tree: t.sha, parents: [at.sha] } });
         try { await call(`${R}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: c.sha, force: false } }); return; }
-        catch (e) { if (e.status !== 422 || go > 2) throw e; at = await head();
-            if (!force && (await dataAt(at.sha)).rev !== baseRev) throw Object.assign(new Error('conflict'), { conflict: true }); }
+        catch (e) { if (e.status !== 422 || go > 2) throw e; at = await head(); await check(at.sha, baseRev, force); }
     }
 }

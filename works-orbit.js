@@ -2,7 +2,7 @@
 // One work at a time glides out of the ring to a large, front-facing place in the open air on his right.
 // Movement has weight: drag and flick with inertia, snapping to a work; wheel sideways, arrow keys, swipe;
 // a slow idle advance that waits while someone is pointing at the works. Page scroll still moves on.
-import { softTex } from './softglow.js?v=2612281756';
+import { softTex } from './softglow.js?v=2612282350';
 import * as THREE from 'three';
 
 const loader = new THREE.TextureLoader();
@@ -410,7 +410,7 @@ export function createOrbit({ scene, center, size, works, mobile, ar = 1.5, key 
                 const f = ss(0, 1, 1 - Math.abs(d));
                 p.f = f;
                 // its place on the ring; the ring opens a little around the one that has left it
-                const th = d * step + theta0 + Math.sign(d) * ss(0, 1, 1 - Math.abs(Math.abs(d) - 1)) * 0.3;
+                const th = d * step + theta0 + Math.sign(d) * ss(0, 1, 1 - Math.abs(Math.abs(d) - 1)) * 0.3 * Math.min(1, n - 2 * Math.abs(d));   // closing again at the far side, so a ring of two or three turns without a jump
                 ringAt(th, ringPos);
                 const front = frontOf(th, ringPos);
                 // passing under his open hand, a work lifts a little and brightens, as if he were presenting it

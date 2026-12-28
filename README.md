@@ -16,10 +16,13 @@ Where to edit: `data.js` (texts, experience, gallery works), `hero-lab.css` (col
 ## The Works studio
 
 `studio/` is the owner's private editor for the works: open `/studio/` on the site. It rearranges works, frames their covers
-and thumbnails, adds and removes them, and publishes. Publishing makes one commit that touches only `works-data.js` and `assets/works/`.
+and thumbnails, adds and removes them, and publishes. Publishing makes one commit that touches only `works.js` and `assets/works/`.
 
 - Access is GitHub's own: publishing needs a fine-grained key with Contents write on this repository, made by the owner.
   The key is never in this repository. It is stored on the owner's device, encrypted with their password.
-- `works-data.js` is written by the studio. Avoid editing it by hand; `journey-content.js` reads it.
+- `works.js` is written by the studio. Avoid editing it by hand; `journey-content.js` reads it.
+- Empty tiles are only for arranging in the studio. Visitors see the works and nothing else.
+- When the studio changes how works are saved, raise `STUDIO` in `studio/github.js` and `studio` in `works.js`. A studio page left open from before
+  then asks to be refreshed instead of publishing old texts over newer ones. (`works-data.js`, the file's first name, was retired for that reason.)
 - Each work has a `thumb` (gallery tile, and the photography scene) and a `cover` (panels in orbit). Without one, the full picture is used, centred.
 - When you change a file in `studio/`, raise its `?v=` number in `studio/index.html` and `studio/studio.js`.

@@ -1,7 +1,7 @@
 // The works studio: arrange, frame and publish the works on the site. Nothing here changes the site until Publish.
-import * as gh from './github.js?v=2';
-import * as crop from './crop.js?v=2';
-import { merge } from './merge.js?v=2';
+import * as gh from './github.js?v=3';
+import * as crop from './crop.js?v=3';
+import { merge } from './merge.js?v=3';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -132,7 +132,7 @@ function draw() {
         .map(([id, t, n]) => `<button type="button" data-view="${id}"${id === view ? ' aria-current="page"' : ''}>${esc(t)}<small>${n}</small></button>`).join('');
     $('intro').innerHTML = orbit
         ? '<h1>Works in <em>orbit</em></h1><p>These panels circle you in chapter five, in this order. Drag to rearrange, or choose one to edit its cover.</p>'
-        : `<h1>${esc(g.title)}</h1><p>This is the gallery as visitors see it. Drag a work to any tile, or onto another tab. Choose one to edit its thumbnail, or an empty tile to add a work.</p>`;
+        : `<h1>${esc(g.title)}</h1><p>These are the works in this gallery, in the order visitors see them. Drag a work to any tile, or onto another tab. Choose one to edit its thumbnail, or an empty tile to add a work.</p>`;
     $('grid').className = 'grid ' + (orbit ? 'is-orbit' : view === 'photography' ? 'is-tall' : '');
     $('grid').innerHTML = orbit
         ? doc.orbit.map((id, i) => { const { w, g } = find(id); return `<li data-k="${esc(id)}">${tile(w, coverOf(w), `${i + 1} · ${g.title}`)}</li>`; }).join('')
@@ -144,7 +144,7 @@ function draw() {
             : '<p>Every work with a picture is already in orbit. Add new works from a gallery tab.</p>'}`;
     } else {
         const spare = trailing(g);
-        $('under').innerHTML = `<p>Visitors see an empty tile as “A new piece lands here”.</p><div><button type="button" class="btn quiet" data-tiles="3">Add 3 empty tiles</button>
+        $('under').innerHTML = `<p>Only you see the empty tiles. Visitors see just the works.</p><div><button type="button" class="btn quiet" data-tiles="3">Add 3 empty tiles</button>
             <button type="button" class="btn quiet" data-tiles="-1"${spare ? '' : ' disabled'}>Remove the last empty tile</button></div>`;
     }
     status();
