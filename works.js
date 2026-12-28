@@ -1,7 +1,7 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "my7mhesw99vr",
+  "rev": "my7miw6n55wt",
   "studio": 2,
   "galleries": [
     {
@@ -888,7 +888,6 @@ window.PUBLISHED_WORKS = {
     "work-my68c2lnm44c",
     "work-my689ac8fuzs",
     "work-my681upypuxj",
-    "work-my7im05kzmng",
-    "work-my7mbmppsh22"
+    "work-my7im05kzmng"
   ]
 };
