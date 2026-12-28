@@ -1,7 +1,7 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "texts-3",
+  "rev": "links-2",
   "galleries": [
     {
       "id": "uiux",
@@ -199,7 +199,8 @@ window.PUBLISHED_WORKS = {
             "requirements": "One idea that reads in a few seconds, and a clear link to what The Creative Team does.",
             "approach": "I turned the website into a small shop standing alone at night. The street is dark and empty, but the window is lit. White lettering states the fact, and a softer italic line asks the question.",
             "outcome": "A flyer that explains the service with a single picture and one short sentence below it."
-          }
+          },
+          "url": "https://drive.google.com/file/d/1KADpV3sdPs_T4pcl65E7D-fU0ruUUyw2/view?usp=sharing"
         },
         {
           "id": "hackx-11-0",
@@ -274,7 +275,8 @@ window.PUBLISHED_WORKS = {
             "requirements": "A simple picture of a complicated problem, in the same voice as the other website flyer.",
             "approach": "I drew the visitor's journey as a white maze seen from above. One blue path runs through it and ends in a cursor arrow pointing up and out. The bright background makes it the daylight partner of the night-time shop.",
             "outcome": "A flyer where the headline, the maze and the blue path all say the same thing: we plan every page so the next step is clear."
-          }
+          },
+          "url": "https://drive.google.com/file/d/1Wpd43KXCOD7S98MEGRmHAnWH5BEwTnh-/view?usp=sharing"
         },
         {
           "id": "work-my681upypuxj",
@@ -346,7 +348,8 @@ window.PUBLISHED_WORKS = {
             "requirements": "The hackX mark, the event name, partner logos and the slogan \"Make ideas happen\", without turning the shirt into a notice board.",
             "approach": "The shirt fades from midnight navy to ocean blue. Waves rise from the hem, and inside them stands a figure with a trident. The front stays clean with only the X, while the logos sit together at the top of the back and on the sleeves.",
             "outcome": "A front and back design, shown on a mockup, that belongs to the same family as the hackX 11.0 key artwork."
-          }
+          },
+          "url": "https://drive.google.com/file/d/1Yh5asQbNcN_STgBISq6uJFI7CHDCYF_i/view?usp=sharing"
         }
       ]
     },
@@ -584,7 +587,8 @@ window.PUBLISHED_WORKS = {
             "requirements": "Red screens, haze and a single gold beam gave the concert its colour, so I let them lead.",
             "approach": "I stepped back for these. The wide frames show how the stage, the screens and the audience belong to one scene.",
             "outcome": "A short visual story of the concert, shown as one set."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/1cQaI5FkoEXzjCdhoEoFThS6uZcPygXMz?usp=sharing"
         },
         {
           "id": "work-my68a1ndxhg8",
@@ -619,7 +623,8 @@ window.PUBLISHED_WORKS = {
             "problem": "Eyes on the crowd, microphone close, one hand relaxed.",
             "requirements": "Warm orange light catches the face and sleeve, and everything behind falls to black.",
             "approach": "A side view from the crowd, with soft red shapes of the audience at the bottom edge."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/1cQaI5FkoEXzjCdhoEoFThS6uZcPygXMz?usp=sharing"
         },
         {
           "id": "work-my689ac8fuzs",
@@ -690,7 +695,8 @@ window.PUBLISHED_WORKS = {
             "problem": "A quiet beat in the performance: microphone raised, one hand to the ear, listening.",
             "requirements": "Two lamps above wash the stage in blue, turning the singer into something close to a silhouette.",
             "approach": "I kept to one colour and left open space above, so the light becomes part of the portrait."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/1mtSIXNNIxN0Zizc0q2dDgpumbf6FOx1S?usp=sharing"
         },
         {
           "id": "work-my68ayg7nkkn",
@@ -725,7 +731,8 @@ window.PUBLISHED_WORKS = {
             "problem": "One hand out, mid-line, with the audience watching from just behind.",
             "requirements": "Orange light on the face and arms, against red haze and the glow of the stage floor.",
             "approach": "A full-length frame seen through blurred red shapes, which puts the viewer inside the crowd."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/1cQaI5FkoEXzjCdhoEoFThS6uZcPygXMz?usp=sharing"
         },
         {
           "id": "work-my68c2lnm44c",
@@ -760,7 +767,8 @@ window.PUBLISHED_WORKS = {
             "problem": "A smile to the side of the stage, caught between songs or lines.",
             "requirements": "The screen behind shows a fiery red eye, and its glow draws the outline of the face.",
             "approach": "I lined the singer up with the eye so the screen works like a halo, and let the rest of the stage blur away."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/1cQaI5FkoEXzjCdhoEoFThS6uZcPygXMz?usp=sharing"
         },
         {
           "id": "work-my68du6y6tlw",
@@ -833,7 +841,8 @@ window.PUBLISHED_WORKS = {
             "requirements": "Red, amber and cold blue beams cut across the dark, while the black hood stays in shadow.",
             "approach": "The same close distance in all three, so only the expression and the light change.",
             "outcome": "Shown together, they read like a short film strip."
-          }
+          },
+          "url": "https://drive.google.com/drive/folders/1cQaI5FkoEXzjCdhoEoFThS6uZcPygXMz?usp=sharing"
         }
       ]
     }
