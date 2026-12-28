@@ -1,7 +1,7 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "my7miw6n55wt",
+  "rev": "texts-5",
   "studio": 2,
   "galleries": [
     {
@@ -525,8 +525,8 @@ window.PUBLISHED_WORKS = {
         },
         {
           "id": "work-my7mbmppsh22",
-          "title": "A revealing video for Illution IV",
-          "type": "",
+          "title": "Illusion IV logo reveal",
+          "type": "Motion graphics · Logo reveal",
           "year": "2026",
           "image": "assets/works/work-my7mbmppsh22-picture-my7mbmtjrkde.webp",
           "thumb": {
@@ -551,8 +551,14 @@ window.PUBLISHED_WORKS = {
             },
             "ar": 1.5
           },
-          "description": "Tthis video i created for thurstan collage colombo old boys association for their concert call illusion",
-          "video": "https://drive.google.com/file/d/18LF0YOwrpeQNZM-Ylg1cx26Rpc_U46zr/view"
+          "description": "The reveal video for Illusion IV, a musical evening by the Old Boys' Association of Thurstan College, Colombo. I made all of it in Adobe After Effects.",
+          "video": "https://drive.google.com/file/d/18LF0YOwrpeQNZM-Ylg1cx26Rpc_U46zr/view",
+          "story": {
+            "problem": "A concert needs a moment that tells everyone the evening has a name.",
+            "requirements": "One title, bold enough to hold a very wide frame, with the feeling of a night of music around it.",
+            "approach": "I built it entirely in After Effects. Glowing embers drift through black, and the word Illusion stands among them in solid gold, with the numeral IV raised above its last letter.",
+            "outcome": "A reveal in black and gold that lands on the full Illusion IV title and leaves the rest of the frame to the sparks."
+          }
         }
       ]
     },
