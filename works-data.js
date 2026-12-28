@@ -1,7 +1,7 @@
 /* The works shown on the site. Written by the Works studio (/studio/) each time you publish. */
 window.PUBLISHED_WORKS = {
   "version": 1,
-  "rev": "my7k7qve1210",
+  "rev": "my7kazz2pqad",
   "galleries": [
     {
       "id": "uiux",
@@ -325,11 +325,11 @@ window.PUBLISHED_WORKS = {
             "ar": 1.3333333333333333
           },
           "cover": {
-            "file": "assets/works/work-my7ivyojmpyi-cover-my7iz1lzwpco.webp",
+            "file": "assets/works/work-my7ivyojmpyi-cover-my7kanks27zf.webp",
             "edit": {
               "cx": 0.5,
               "cy": 0.5,
-              "z": 1,
+              "z": 1.322487558572667,
               "r": 0,
               "f": false
             },
@@ -427,11 +427,11 @@ window.PUBLISHED_WORKS = {
             "ar": 1.3333333333333333
           },
           "cover": {
-            "file": "assets/works/work-my7j99rhgyjv-cover-my7j9zh7vw9i.webp",
+            "file": "assets/works/work-my7j99rhgyjv-cover-my7kaw8m68j0.webp",
             "edit": {
               "cx": 0.5,
               "cy": 0.5,
-              "z": 1,
+              "z": 1.181321386054077,
               "r": 0,
               "f": false
             },
