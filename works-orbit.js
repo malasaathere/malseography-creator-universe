@@ -2,7 +2,7 @@
 // One work at a time glides out of the ring to a large, front-facing place in the open air on his right.
 // Movement has weight: drag and flick with inertia, snapping to a work; wheel sideways, arrow keys, swipe;
 // a slow idle advance that waits while someone is pointing at the works. Page scroll still moves on.
-import { softTex } from './softglow.js?v=2612281256';
+import { softTex } from './softglow.js?v=2612281322';
 import * as THREE from 'three';
 
 const loader = new THREE.TextureLoader();
