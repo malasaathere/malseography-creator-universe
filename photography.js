@@ -21,7 +21,7 @@
     // contact: the same address as the site, and only the places where photographs are shown
     const p = D.personal || {};
     if (p.email) $('mail').innerHTML = `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`;
-    $('socials').innerHTML = (p.socials || []).filter(s => /^(instagram|facebook)$/i.test(s.name))
+    $('socials').innerHTML = (p.socials || []).filter(s => /^(instagram|facebook|whatsapp)$/i.test(s.name))
         .map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('');
 
     // ---------- one photograph, large, with its story ----------
