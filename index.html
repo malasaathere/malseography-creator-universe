@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <script>   // a phone that kept an old copy of this page loads the newest one once (the build number is set at deploy)
-        (function () { var B = '2612290457'; if (B.charAt(0) === '_') return;
+        (function () { var B = '2612291054'; if (B.charAt(0) === '_') return;
             fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
                 v = (v || '').trim(); if (v && v !== B && sessionStorage.getItem('mcu-reload') !== v) { sessionStorage.setItem('mcu-reload', v); location.reload(); }
             }).catch(function () {}); })();
@@ -13,13 +13,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="hero-lab.css?v=2612290457">
+    <link rel="stylesheet" href="hero-lab.css?v=2612291054">
     <script type="importmap">
     { "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     } }
     </script>
+    <!-- the 3D engine comes from jsDelivr: open the connection early and fetch it while the page is still being read -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+    <link rel="modulepreload" href="hero3d.js?v=2612291054">
+    <!-- (the preload of the engine sits after the import map, which must come first) -->
 </head>
 <body>
     <!-- the way in: a dark lake at dusk, painted in layers with real depth (reeds near, him, the light, the hills far off);
@@ -197,7 +202,7 @@
     <a class="skip" href="#world">Skip to the world</a>
     <header class="lab-nav">
         <a class="lab-brand" href="#forest" aria-label="Malseography, back to the start">
-            <img src="assets/images/logo.png" alt="" width="28" height="28">
+            <img src="assets/images/logo-112.webp" alt="" width="28" height="28">
             <span>Malseography</span>
         </a>
         <nav class="lab-links" id="lab-links" aria-label="Sections">
@@ -231,7 +236,7 @@
 
     <div class="world" id="world-canvas" aria-hidden="true">
         <div id="world-gl"></div>
-        <img class="world-still" id="world-still" src="assets/images/scene-hero.webp" alt="">
+        <img class="world-still" id="world-still" data-src="assets/images/scene-hero.webp" alt="">
         <div class="flash" id="flash"></div>
     </div>
 
@@ -292,10 +297,10 @@
         <p>Maleesha Rajasooriya · Design · Motion · Code · Sri Lanka</p>
     </footer>
 
-    <script src="data.js?v=2612290457"></script>
+    <script src="data.js?v=2612291054"></script>
     <!-- the works published from the studio; asked for fresh each minute, so a publish shows without waiting for old copies -->
     <script>document.write('<script src="works.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
-    <script src="journey-content.js?v=2612290457"></script>
-    <script type="module" src="hero3d.js?v=2612290457"></script>
+    <script src="journey-content.js?v=2612291054"></script>
+    <script type="module" src="hero3d.js?v=2612291054"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 // Live touches for a category's scene, on top of its painting and its works:
 // butterflies drawn loosely along the works' own path (butterflies.js), thin gold links between the works,
 // and flowers that glow softly as a work passes by.
-import { softTex } from './softglow.js?v=2612290457';
+import { softTex } from './softglow.js?v=2612291054';
 import * as THREE from 'three';
-import { createButterflies } from './butterflies.js?v=2612290457';
+import { createButterflies } from './butterflies.js?v=2612291054';
 
 function dotTex() { return softTex([[0, 'rgba(255,255,255,0.85)'], [0.35, 'rgba(255,255,255,0.25)'], [1, 'rgba(255,255,255,0)']], 64); }
 
