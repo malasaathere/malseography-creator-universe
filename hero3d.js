@@ -3,16 +3,16 @@
 // drifting mist, a refractive glass malseography mark and a few glowing butterflies.
 // Assets: none downloaded. The moss, grass and fern shapes are generated in this file, so there
 // are no third-party models or licences to credit. Three.js is MIT-licensed.
-import { softTex } from './softglow.js?v=2612291116';
+import { softTex } from './softglow.js?v=2612291538';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { buildPlace, BASE_D } from './journey-places.js?v=2612291116';
-import { bindOrbitInput } from './works-orbit.js?v=2612291116';
-import { buildLake } from './lake-place.js?v=2612291116';
+import { buildPlace, BASE_D } from './journey-places.js?v=2612291538';
+import { bindOrbitInput } from './works-orbit.js?v=2612291538';
+import { buildLake } from './lake-place.js?v=2612291538';
 // the way in: the code has arrived; the first world's pictures fill the rest of the line as they load
 window.__plSet?.(0.22);
 THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => window.__plSet?.(0.22 + 0.7 * loaded / Math.max(total, 8));
@@ -1046,7 +1046,25 @@ function update(dt) {
         P.update(t, camera, dt, mouse);
     }
 }
-let warmed = false;
+let warmed = false, walkSeen = false;
+// (Dec 29) getting the first scene ready without freezing the doorway: its shaders are compiled in the background where
+// the browser allows it, its pictures are sent to the graphics card one per frame, and only then is it drawn once
+let warmStep = 0, warmTex = null;
+function warm() {
+    if (warmStep === 0) { warmStep = 1;
+        const done = () => { warmStep = 2; };
+        try { (renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve(renderer.compile(scene, camera))).then(done, done); } catch { done(); } return; }
+    if (warmStep === 1) return;
+    if (!warmTex) { const set = new Set();
+        scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+            ms.forEach(m => { for (const k in m) { const v = m[k]; if (v && v.isTexture) set.add(v); }
+                if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u && u.value && u.value.isTexture) set.add(u.value); }); });
+        warmTex = [...set]; }
+    const tx = warmTex.shift(); if (tx) { try { renderer.initTexture(tx); } catch {} if (warmTex.length) return; }
+    warmed = 'pending';
+    const door = document.getElementById('preload');
+    if (!door || door.classList.contains('is-bursting')) { composer.render(); warmed = true; }
+}
 function frame(now) {
     if (!visible) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
@@ -1055,7 +1073,11 @@ function frame(now) {
     // (Dec 29) while the doorway still covers everything, the world is drawn once (so it is ready) and then rests until
     // the walk through the doorway begins, leaving the whole device to the preloader's own motion
     const door = document.getElementById('preload');
-    if (!door || door.classList.contains('is-bursting') || !warmed) { composer.render(); warmed = true; }
+    if (!warmed) warm();
+    // (Dec 29) during the walk the doorway still covers the screen until it starts to fade, so the world is drawn once as
+    // the walk begins and then again only from the moment it can be seen
+    else if (!door || (door.classList.contains('is-bursting') && (!walkSeen || parseFloat(door.style.opacity || '1') < 0.999))) { composer.render(); if (door) walkSeen = true; }
+    else if (door && warmed === 'pending') { composer.render(); warmed = true; }
     // phones that can't keep up draw at a slightly lower sharpness instead of stuttering (checked every 3 seconds;
     // it only ever steps down, so the picture never pulses)
     // (measured only while resting: a change of sharpness mid-flight would show as a jump)
