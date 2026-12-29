@@ -3,16 +3,16 @@
 // drifting mist, a refractive glass malseography mark and a few glowing butterflies.
 // Assets: none downloaded. The moss, grass and fern shapes are generated in this file, so there
 // are no third-party models or licences to credit. Three.js is MIT-licensed.
-import { softTex } from './softglow.js?v=2612282350';
+import { softTex } from './softglow.js?v=2612290457';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { buildPlace, BASE_D } from './journey-places.js?v=2612282350';
-import { bindOrbitInput } from './works-orbit.js?v=2612282350';
-import { buildLake } from './lake-place.js?v=2612282350';
+import { buildPlace, BASE_D } from './journey-places.js?v=2612290457';
+import { bindOrbitInput } from './works-orbit.js?v=2612290457';
+import { buildLake } from './lake-place.js?v=2612290457';
 // the way in: the code has arrived; the first world's pictures fill the rest of the line as they load
 window.__plSet?.(0.22);
 THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => window.__plSet?.(0.22 + 0.7 * loaded / Math.max(total, 8));
