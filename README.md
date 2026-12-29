@@ -13,6 +13,13 @@ python3 -m http.server 8001
 Where to edit: `data.js` (texts, experience, gallery works), `hero-lab.css` (colours, sizes),
 `index.html` (top bar, preloader), `hero3d.js` (opening forest, scenes, transitions), `assets/` (pictures).
 
+## The photography-only page
+
+`photography.html` is a page to send to a client on its own: https://malasaathere.github.io/malseography-creator-universe/photography
+It has its own `photography.js`, `photography-scene.js` and `photography.css`, and nothing on the main site links to it or uses them.
+It reads the published photographs from `works.js`, the contact details from `data.js`, and the lake scene from `lake-place.js` and
+`works-orbit.js`, so keep it in place when deploying and open it once after changing those.
+
 ## The Works studio
 
 `studio/` is the owner's private editor for the works: open `/studio/` on the site. It rearranges works, frames their covers
