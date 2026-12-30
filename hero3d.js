@@ -3,16 +3,16 @@
 // drifting mist, a refractive glass malseography mark and a few glowing butterflies.
 // Assets: none downloaded. The moss, grass and fern shapes are generated in this file, so there
 // are no third-party models or licences to credit. Three.js is MIT-licensed.
-import { softTex } from './softglow.js?v=2612300532';
+import { softTex } from './softglow.js?v=2612300544';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { buildPlace, BASE_D } from './journey-places.js?v=2612300532';
-import { bindOrbitInput } from './works-orbit.js?v=2612300532';
-import { buildLake } from './lake-place.js?v=2612300532';
+import { buildPlace, BASE_D } from './journey-places.js?v=2612300544';
+import { bindOrbitInput } from './works-orbit.js?v=2612300544';
+import { buildLake } from './lake-place.js?v=2612300544';
 // the way in: the code has arrived; the first world's pictures fill the rest of the line as they load
 window.__plSet?.(0.22);
 THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => window.__plSet?.(0.22 + 0.7 * loaded / Math.max(total, 8));
@@ -687,9 +687,9 @@ const realResize = () => {
     seenW = w; seenH = h; return true;
 };
 window.addEventListener('resize', () => {
-    if (!mobile) { resize(); onScroll(); if (reduce) renderStill(); return; }
+    if (!mobile) { resize(); onScroll(); if (reduce) renderStill(); else if (visible) composer.render(); return; }
     clearTimeout(rzT);
-    rzT = setTimeout(() => { if (!realResize()) return; resize(); onScroll(); if (reduce) renderStill(); settleSoon(250); }, 180);
+    rzT = setTimeout(() => { if (!realResize()) return; resize(); onScroll(); if (reduce) renderStill(); else if (visible) composer.render(); settleSoon(250); }, 180);
 }, { passive: true });
 // if a phone runs out of graphics memory the browser drops the 3D picture: start again at the same place, cleanly
 renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 400); });
@@ -1091,7 +1091,7 @@ function frame(now) {
     if (nav.anim || subKey) { perfN = 0; perfT = 0; }
     else if (t > 4) { perfN++; perfT += dt;   // (Dec 29) computers too, down to 1 on a slow one
         if (perfN >= 90) { const pr = renderer.getPixelRatio(), lo = mobile ? 1.25 : 1;
-            if (perfT / perfN > 0.026 && pr > lo) { renderer.setPixelRatio(Math.max(lo, pr - 0.25)); resize(); }
+            if (perfT / perfN > 0.026 && pr > lo) { renderer.setPixelRatio(Math.max(lo, pr - 0.25)); resize(); onScroll(); composer.render(); }   // (Dec 30) drawn again at once: a resized canvas is blank until it is redrawn, which showed as a black flash on iPhone
             perfN = 0; perfT = 0; } }
     requestAnimationFrame(frame);
 }
