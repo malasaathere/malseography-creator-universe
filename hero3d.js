@@ -3,16 +3,16 @@
 // drifting mist, a refractive glass malseography mark and a few glowing butterflies.
 // Assets: none downloaded. The moss, grass and fern shapes are generated in this file, so there
 // are no third-party models or licences to credit. Three.js is MIT-licensed.
-import { softTex } from './softglow.js?v=2612300515';
+import { softTex } from './softglow.js?v=2612300532';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { buildPlace, BASE_D } from './journey-places.js?v=2612300515';
-import { bindOrbitInput } from './works-orbit.js?v=2612300515';
-import { buildLake } from './lake-place.js?v=2612300515';
+import { buildPlace, BASE_D } from './journey-places.js?v=2612300532';
+import { bindOrbitInput } from './works-orbit.js?v=2612300532';
+import { buildLake } from './lake-place.js?v=2612300532';
 // the way in: the code has arrived; the first world's pictures fill the rest of the line as they load
 window.__plSet?.(0.22);
 THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => window.__plSet?.(0.22 + 0.7 * loaded / Math.max(total, 8));
@@ -560,7 +560,7 @@ PLACES.push(
     place('prism-door', [1536, 864], [1040, 160, 1490, 824], [1320, 790], { rimDir: [-0.014, -0.004], rim: [1.0, 0.9, 0.7], warmth: 0.6 }),
     place('star-river', [1536, 864], [570, 320, 890, 864], [720, 842], { rimDir: [0.012, -0.004], rim: [0.75, 0.95, 1.0], warmth: 0.25 }),
     place('light-rings', [1536, 864], [110, 220, 460, 764], [285, 733], { rimDir: [0.014, -0.006], rim: [1.0, 0.85, 0.6], warmth: 0.6 }),
-    place('floating', [1536, 864], [420, 40, 1120, 820], [770, 480], { figK: 0.97, depthScale: 0.22, shiftX: -0.05,
+    place('floating', [1536, 864], [420, 40, 1120, 820], [770, 480], { figOnTop: true, figK: 0.97, depthScale: 0.22, shiftX: -0.05,
         works: (window.JOURNEY_WORKS?.projects || []) }),
     place('recent', [1672, 941], [1160, 270, 1560, 854], [1395, 825], { rimDir: [-0.012, -0.006], warmth: 0.55 }),
     place('contact', [1672, 941], [500, 420, 1090, 941], [795, 941], { rimDir: [0.0, -0.012], rim: [1.0, 0.82, 0.5], depthScale: 0.2, warmth: 0.6, noPhoneFrame: true })

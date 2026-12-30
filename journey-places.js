@@ -3,10 +3,10 @@
 // rest position, and opens up with parallax as the camera moves), the character stands on his own layer
 // with a rim of light from the scene, and live mist, glints and a butterfly sit between the layers.
 // figure.glb (optional, later): pass `model` with a loaded scene to replace the painted cut-out.
-import { softTex } from './softglow.js?v=2612300515';
+import { softTex } from './softglow.js?v=2612300532';
 import * as THREE from 'three';
-import { createOrbit } from './works-orbit.js?v=2612300515';
-import { sceneExtras } from './scene-extras.js?v=2612300515';
+import { createOrbit } from './works-orbit.js?v=2612300532';
+import { sceneExtras } from './scene-extras.js?v=2612300532';
 
 export const BASE_D = 11;          // camera distance at the rest pose
 const BASE_FOV = 42;
@@ -116,12 +116,15 @@ export async function buildPlace(opts) {
                 tc.rgb = mix(tc.rgb, vec3(0.08, 0.2, 0.19), 0.06);
                 diffuseColor *= tc;`);
         };
+        // (Dec 30) a figure floating in front of the scene is never cut by the painting's ground behind him (his boots were)
+        if (opts.figOnTop) fmat.depthTest = false;
         figure = new THREE.Mesh(fgeo, fmat);
         figure.position.set((A.x + B.x) / 2, A.y, A.z);
         figure.renderOrder = 2;
         scene.add(figure);
         // his outline in the depth buffer only: what flies behind him is hidden by him
         const dmat = new THREE.MeshBasicMaterial({ map: fmat.map, alphaTest: 0.6, colorWrite: false });
+        if (opts.figOnTop) dmat.depthTest = false;
         const dmask = new THREE.Mesh(fgeo, dmat); dmask.position.copy(figure.position); dmask.renderOrder = 1.5;
         figure.userData.mask = dmask; scene.add(dmask);
         // a soft contact shadow under his feet
