@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <script>   // a phone that kept an old copy of this page loads the newest one once (the build number is set at deploy)
-        (function () { var B = '2612292012'; if (B.charAt(0) === '_') return;
+        (function () { var B = '2612300501'; if (B.charAt(0) === '_') return;
             fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
                 v = (v || '').trim(); if (v && v !== B && sessionStorage.getItem('mcu-reload') !== v) { sessionStorage.setItem('mcu-reload', v); location.reload(); }
             }).catch(function () {}); })();
@@ -10,10 +10,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MALSEOGRAPHY | Live forest hero (sample)</title>
+    <meta name="description" content="Maleesha Rajasooriya (MALSEOGRAPHY): design, motion, photography and well-built software. Step into my universe.">
+    <meta name="theme-color" content="#041110">
+    <link rel="canonical" href="https://universe.malseography.me/">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <!-- how the link looks when it is shared (WhatsApp, Instagram, LinkedIn, Facebook, messages) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MALSEOGRAPHY">
+    <meta property="og:title" content="MALSEOGRAPHY · Where ideas take flight">
+    <meta property="og:description" content="Design, motion, photography and well-built software by Maleesha Rajasooriya. Step into my universe.">
+    <meta property="og:url" content="https://universe.malseography.me/">
+    <meta property="og:image" content="https://universe.malseography.me/assets/images/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A figure in a long coat stands in a glowing forest under the words Where ideas take flight.">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="hero-lab.css?v=2612292012">
+    <link rel="stylesheet" href="hero-lab.css?v=2612300501">
     <script type="importmap">
     { "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -23,7 +39,7 @@
     <!-- the 3D engine comes from jsDelivr: open the connection early and fetch it while the page is still being read -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
-    <link rel="modulepreload" href="hero3d.js?v=2612292012">
+    <link rel="modulepreload" href="hero3d.js?v=2612300501">
     <!-- (the preload of the engine sits after the import map, which must come first) -->
 </head>
 <body>
@@ -303,10 +319,10 @@
         <p>Maleesha Rajasooriya · Design · Motion · Code · Sri Lanka</p>
     </footer>
 
-    <script src="data.js?v=2612292012"></script>
+    <script src="data.js?v=2612300501"></script>
     <!-- the works published from the studio; asked for fresh each minute, so a publish shows without waiting for old copies -->
     <script>document.write('<script src="works.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
-    <script src="journey-content.js?v=2612292012"></script>
-    <script type="module" src="hero3d.js?v=2612292012"></script>
+    <script src="journey-content.js?v=2612300501"></script>
+    <script type="module" src="hero3d.js?v=2612300501"></script>
 </body>
 </html>
