@@ -3,16 +3,16 @@
 // drifting mist, a refractive glass malseography mark and a few glowing butterflies.
 // Assets: none downloaded. The moss, grass and fern shapes are generated in this file, so there
 // are no third-party models or licences to credit. Three.js is MIT-licensed.
-import { softTex } from './softglow.js?v=2612300501';
+import { softTex } from './softglow.js?v=2612300515';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { buildPlace, BASE_D } from './journey-places.js?v=2612300501';
-import { bindOrbitInput } from './works-orbit.js?v=2612300501';
-import { buildLake } from './lake-place.js?v=2612300501';
+import { buildPlace, BASE_D } from './journey-places.js?v=2612300515';
+import { bindOrbitInput } from './works-orbit.js?v=2612300515';
+import { buildLake } from './lake-place.js?v=2612300515';
 // the way in: the code has arrived; the first world's pictures fill the rest of the line as they load
 window.__plSet?.(0.22);
 THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => window.__plSet?.(0.22 + 0.7 * loaded / Math.max(total, 8));
@@ -1060,7 +1060,12 @@ function warm() {
             ms.forEach(m => { for (const k in m) { const v = m[k]; if (v && v.isTexture) set.add(v); }
                 if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u && u.value && u.value.isTexture) set.add(u.value); }); });
         warmTex = [...set]; }
-    const tx = warmTex.shift(); if (tx) { try { renderer.initTexture(tx); } catch {} if (warmTex.length) return; }
+    // (Dec 30) each picture is first decoded by the browser off the main thread (img.decode), so sending it to the
+    // graphics card no longer stalls the doorway's motion; one picture per frame, as before
+    const tx = warmTex[0];
+    if (tx) { const im = tx.image;
+        if (im && im.decode && !tx.userData.__dec) { if (!tx.userData.__decP) tx.userData.__decP = im.decode().catch(() => {}).then(() => { tx.userData.__dec = true; }); return; }
+        warmTex.shift(); try { renderer.initTexture(tx); } catch {} if (warmTex.length) return; }
     warmed = 'pending';
     const door = document.getElementById('preload');
     if (!door || door.classList.contains('is-bursting')) { composer.render(); warmed = true; }
@@ -1069,14 +1074,16 @@ function frame(now) {
     if (!visible) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
-    update(dt);
+    const door0 = document.getElementById('preload');
+    // (Dec 30) while the doorway covers everything and the world is ready, the world rests completely (no updates either)
+    if (!(door0 && warmed === true && !door0.classList.contains('is-bursting'))) update(dt);
     // (Dec 29) while the doorway still covers everything, the world is drawn once (so it is ready) and then rests until
     // the walk through the doorway begins, leaving the whole device to the preloader's own motion
     const door = document.getElementById('preload');
     if (!warmed) warm();
     // (Dec 29) during the walk the doorway still covers the screen until it starts to fade, so the world is drawn once as
     // the walk begins and then again only from the moment it can be seen
-    else if (!door || (door.classList.contains('is-bursting') && (!walkSeen || parseFloat(door.style.opacity || '1') < 0.999))) { composer.render(); if (door) walkSeen = true; }
+    else if (!door || (door.classList.contains('is-bursting') && parseFloat(door.style.opacity || '1') < 0.999)) { composer.render(); if (door) walkSeen = true; }
     else if (door && warmed === 'pending') { composer.render(); warmed = true; }
     // phones that can't keep up draw at a slightly lower sharpness instead of stuttering (checked every 3 seconds;
     // it only ever steps down, so the picture never pulses)
