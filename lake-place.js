@@ -1,11 +1,11 @@
 // Photography: his lake at night. The painting gives the sky, the far shore and him on his island; the water is
 // live, a real mirror with slow ripples, so he, the island and the passing photographs all reflect in it. The gold
 // ring of the painting becomes the photographs' own orbit of star dust, on the same line.
-import { softTex } from './softglow.js?v=2612300545';
+import { softTex } from './softglow.js?v=2701021158';
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createOrbit } from './works-orbit.js?v=2612300545';
-import { BASE_D } from './journey-places.js?v=2612300545';
+import { createOrbit } from './works-orbit.js?v=2701021158';
+import { BASE_D } from './journey-places.js?v=2701021158';
 
 const BASE_FOV = 42;
 const J = 'assets/journey/';
